@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №5-6 — Завдання 1</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+        a {
+            font-size: 18px;
+            margin-right: 20px;
+            color: #0056b3;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        #output {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #fff3cd; /* Жовтий колір */
+            border: 2px solid #ffeeba;
+            border-radius: 8px;
+            min-height: 100px;
+            width: 350px;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#" id="link-langs">Мови</a>
+    <a href="#" id="link-students">Студенти</a>
+
+    <div id="output">Натисніть на посилання вище, щоб завантажити дані...</div>
+
+    <script>
+        const outputDiv = document.getElementById('output');
+
+        function loadData(fileName, title) {
+            fetch(fileName)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Помилка завантаження: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    let html = `<h3>${title}:</h3><ul>`;
+                    data.forEach(item => {
+                        html += `<li>${item}</li>`;
+                    });
+                    html += '</ul>';
+                    outputDiv.innerHTML = html;
+                })
+                .catch(error => {
+                    outputDiv.innerHTML = `<p style="color: red;">${error.message}. Переконайтеся, що сторінка запущена через сервер або GitHub Pages.</p>`;
+                });
+        }
+
+        document.getElementById('link-langs').addEventListener('click', (e) => {
+            e.preventDefault();
+            loadData('1.txt', 'Мови програмування');
+        });
+
+        document.getElementById('link-students').addEventListener('click', (e) => {
+            e.preventDefault();
+            loadData('2.txt', 'Список студентів');
+        });
+    </script>
+
+</body>
+</html>
